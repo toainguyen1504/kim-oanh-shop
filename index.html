@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kim Oanh — Thời trang nữ</title>
+    <meta
+      name="description"
+      content="Khám phá áo khoác, đầm và những gợi ý phối đồ thanh lịch từ Kim Oanh."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="./assets/KO-Charcoal.svg" />
+    <link
+      rel="preload"
+      as="font"
+      href="./assets/KOSerif_400Regular.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./resources/css/app.css" />
+    <script type="module" src="./resources/js/app.js"></script>
+  </head>
+  <body id="top">
+    <a href="#new" class="sr-only focus:not-sr-only">Đến sản phẩm</a>
+    <header>
+      <nav id="nav">
+        <a href="#new">Hàng mới</a><a href="#closet">Tủ đồ 3D</a
+        ><a href="#looks">Phối đồ</a>
+      </nav>
+      <div class="mobile">
+        <button data-action="menu" aria-label="Menu">
+          <i data-lucide="menu"></i></button
+        ><button data-action="search" aria-label="Tìm kiếm">
+          <i data-lucide="search"></i>
+        </button>
+      </div>
+      <a href="#top" class="brand"
+        ><img src="./assets/Name-Charcoal.svg" alt="Kim Oanh"
+      /></a>
+      <div class="tools">
+        <button data-action="search" aria-label="Tìm kiếm">
+          <i data-lucide="search"></i></button
+        ><button data-action="likes" aria-label="Yêu thích">
+          <i data-lucide="heart"></i></button
+        ><button data-action="bag" aria-label="Túi hàng">
+          <i data-lucide="shopping-bag"></i><small id="count">0</small>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="hero">
+        <img
+          id="campaign"
+          alt="Áo khoác màu camel"
+          fetchpriority="high"
+          src="./assets/winter.webp"
+        />
+        <div class="intro">
+          <div class="eyebrow" id="edition">Bộ sưu tập mùa đông</div>
+          <h1 aria-live="polite">Sắc ấm <em>ngày đông</em></h1>
+          <a class="cta" href="#new" id="discover"
+            >Khám phá ngay <i data-lucide="arrow-right"></i
+          ></a>
+        </div>
+        <div class="herofoot">
+          <div class="meter">
+            <span id="current">01</span>
+            <div><b></b></div>
+            03
+          </div>
+          <div class="flex gap-3">
+            <button
+              class="circle"
+              data-slide="-1"
+              aria-label="Bộ sưu tập trước"
+            >
+              <i data-lucide="arrow-left"></i></button
+            ><button class="circle" data-slide="1" aria-label="Bộ sưu tập sau">
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="new">
+        <div class="heading">
+          <h2>Hàng mới về</h2>
+          <div id="tabs"></div>
+          <button class="filter" data-action="filter">
+            <i data-lucide="sliders-horizontal"></i>Bộ lọc
+          </button>
+        </div>
+        <div id="summary" aria-live="polite"></div>
+        <div id="grid"></div>
+      </section>
+      <section id="closet" class="text-center">
+        <p class="eyebrow">The Wardrobe</p>
+        <h2>Tủ đồ Kim Oanh</h2>
+        <div id="stage">
+          <img
+            id="fallback"
+            alt="Trang phục trên móc"
+            src="./assets/rack-0.webp"
+            loading="lazy"
+          />
+        </div>
+        <div class="pager">
+          <button class="circle" data-rack="-1" aria-label="Móc trước">
+            <i data-lucide="arrow-left"></i></button
+          ><button id="piece"></button
+          ><button class="circle" data-rack="1" aria-label="Móc sau">
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+        <button data-action="rackDetail" class="cta dark">
+          Xem sản phẩm <i data-lucide="arrow-right"></i>
+        </button>
+      </section>
+      <section id="looks">
+        <div id="portraits"></div>
+        <div class="styling">
+          <p class="eyebrow">Gợi ý phối đồ</p>
+          <h2 id="lookTitle"></h2>
+          <p id="caption"></p>
+          <div class="flex items-center gap-4">
+            <button class="circle" data-look="-1" aria-label="Phối đồ trước">
+              <i data-lucide="arrow-left"></i></button
+            ><span id="lookIndex"></span
+            ><button class="circle" data-look="1" aria-label="Phối đồ sau">
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+          <button class="cta dark" data-action="lookDetail">
+            Xem món chính<i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#top"
+        ><img src="./assets/KO-Ivory.svg" width="68" alt="Kim Oanh"
+      /></a>
+      <p>Đẹp theo cách của bạn.</p>
+      <a href="#new">Hàng mới</a
+      ><button data-action="sizing">Hướng dẫn chọn cỡ</button
+      ><a href="#top">Về đầu trang ↑</a
+      ><small
+        >© Kim Oanh Shop · Bản trải nghiệm. Hình ảnh, giá và tồn kho là dữ liệu
+        minh họa.</small
+      >
+    </footer>
+    <dialog aria-labelledby="title">
+      <div class="panel">
+        <button class="close" aria-label="Đóng" data-action="close">
+          <i data-lucide="x"></i>
+        </button>
+        <div id="content"></div>
+      </div>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>
