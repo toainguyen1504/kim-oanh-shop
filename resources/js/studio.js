@@ -3,7 +3,12 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 // Render on interaction only. The model has no skeletal animation.
 export async function studio(host, url, onFailure) {
-  const { scene: model } = await new GLTFLoader().loadAsync(url);
+  const preview = import.meta.env.DEV
+    ? await import("./local-muse")
+        .then((m) => m.previewModel())
+        .catch(() => null)
+    : null;
+  const model = preview || (await new GLTFLoader().loadAsync(url)).scene;
   if (!host.isConnected) return;
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
   const canvas = renderer.domElement;
@@ -63,7 +68,9 @@ export async function studio(host, url, onFailure) {
   host.replaceChildren(canvas);
   canvas.setAttribute(
     "aria-label",
-    "Ma-nơ-canh mặc đầm nhung đỏ. Kéo ngang hoặc dùng phím mũi tên để xoay.",
+    preview
+      ? "Nhân vật thử cục bộ. Kéo ngang để xoay."
+      : "Ma-nơ-canh mặc đầm nhung đỏ. Kéo ngang hoặc dùng phím mũi tên để xoay.",
   );
   canvas.tabIndex = 0;
   let x;
@@ -92,7 +99,15 @@ export async function studio(host, url, onFailure) {
     observer.disconnect();
     scene.traverse((o) => {
       o.geometry?.dispose();
-      o.material?.dispose();
+      o.skeleton?.dispose();
+      for (const material of [o.material].flat().filter(Boolean)) {
+        for (const map of Object.values(material))
+          if (map?.isTexture) {
+            map.image?.close?.();
+            map.dispose();
+          }
+        material.dispose();
+      }
     });
     renderer.dispose();
     canvas.remove();
@@ -106,5 +121,5 @@ export async function studio(host, url, onFailure) {
     { once: true },
   );
   resize();
-  return { rotate, dispose };
+  return { rotate, dispose, preview: Boolean(preview) };
 }

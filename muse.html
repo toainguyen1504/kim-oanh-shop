@@ -65,6 +65,9 @@
         width: 100%;
         height: 100%;
       }
+      [hidden] {
+        display: none !important;
+      }
       button,
       label {
         display: inline-block;
@@ -144,10 +147,17 @@
       <label
         >So sánh với nhân vật (.glb)<input type="file" accept=".glb"
       /></label>
+      <button hidden id="use">Dùng thử trên trang đầm</button>
+      <button hidden id="clear">Xóa mẫu đã lưu</button>
       <p id="status" role="status">
         Chọn tệp xuất từ Humanoit để thay góc bên phải. Tệp chỉ đọc trên máy
         này, tối đa 30 MB.
       </p>
+      <p><a href="/#/p/2">Mở trang đầm nhung đỏ</a></p>
+      <small
+        >“Dùng thử” lưu mẫu trong trình duyệt này đến khi bạn xóa. Khách hàng
+        không thấy bản thử.</small
+      >
     </main>
     <script type="module" src="/resources/js/muse.js"></script>
   </body>

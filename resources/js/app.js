@@ -542,6 +542,15 @@ async function openModel(selected) {
       return;
     }
     viewer = active;
+    if(import.meta.env.DEV){
+      const note=host.parentElement.querySelector("small");
+      if(active.preview)note.textContent="KO Muse · Bản thử riêng trên trình duyệt này. ";
+      const link=document.createElement("a");
+      link.href="/muse.html";
+      link.textContent=active.preview?"Đổi hoặc xóa mẫu":"Thử nhân vật 3D";
+      link.style.textDecoration="underline";
+      note.append(" ",link);
+    }
     $(".turn button").onclick = () => active.rotate(-Math.PI / 4);
     $(".turn button:last-child").onclick = () => active.rotate(Math.PI / 4);
   } catch {

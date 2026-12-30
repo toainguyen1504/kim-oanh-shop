@@ -48,6 +48,17 @@ try {
         ),
       );
     }
+    await page.locator("#use").click();
+    await page.waitForURL("**/#/p/2");
+    await page.reload();
+    await page.getByRole("button", { name: "Xoay 360°", exact: true }).click();
+    await page.locator('#turntable canvas[aria-label^="Nhân vật"]').waitFor();
+    await page.getByText("Đổi hoặc xóa mẫu").click();
+    await page.locator("#clear").click();
+    await page.waitForFunction(() => document.querySelector("#clear")?.hidden);
+    await page.getByText("Mở trang đầm nhung đỏ").click();
+    await page.getByRole("button", { name: "Xoay 360°", exact: true }).click();
+    await page.locator('#turntable canvas[aria-label^="Ma-nơ-canh"]').waitFor();
     assert.deepEqual(errors, []);
     console.log("KO Muse OK");
   } finally {

@@ -13,7 +13,15 @@ Bản thử riêng cho nhóm thiết kế. Chưa có nhân vật Humanoit trong 
 
 Tại thư mục gốc shop, chạy `npm ci` rồi `npm run dev`. Mở đường dẫn /muse.html trên địa chỉ Vite in ra. Trang này không nằm trong bản build mặc định.
 
-- Trang tự hiển thị hai góc đối diện của cùng ma-nơ-canh. Chọn GLB tối đa 30 MB để thay khung phải bằng nhân vật. Tệp được đọc trong trình duyệt, cần chọn lại khi tải lại trang.
+- Trang tự hiển thị hai góc đối diện của cùng ma-nơ-canh. Chọn GLB tối đa 30 MB để thay khung phải bằng nhân vật. Tệp chỉ dùng cho phiên xem hiện tại cho đến khi bạn bấm lưu thử.
 - Kéo ngang hoặc dùng ba nút góc nhìn. Hai mẫu được căn theo chiều cao để so phom, không đo được số đo thực tế.
 - Kiểm tra đường cổ, nếp vải, tóc xuyên vai, tay xuyên váy và bóng sáng ở cả ba góc. Ghi dung lượng, thời gian hiện hình và độ mượt trên điện thoại thật trước khi tích hợp.
 - Chạy `node tools/check-muse.mjs` với Chromium của Playwright hoặc đặt CHROME_PATH. Bài kiểm tra dùng lại velvet.glb làm dữ liệu thử, chưa đánh giá chất lượng hay hiệu năng của KO Muse.
+
+## Dùng thử trong cửa hàng trên máy
+
+1. Chạy `npm run dev`. Mở `/muse.html` trên cùng địa chỉ và cổng với cửa hàng.
+2. Chọn GLB đã mặc đúng bộ đầm. Kiểm tra ba góc, sau đó bấm **Dùng thử trên trang đầm** và **Xoay 360°**. Tệp chứa nhân vật và trang phục, trang web không tự mặc đầm cho một GLB bất kỳ.
+3. Trình duyệt lưu riêng một bản trong IndexedDB cho sản phẩm đầm nhung. Tải lại trang vẫn dùng mẫu vừa lưu. Đổi tên máy chủ, cổng, trình duyệt hay hồ sơ người dùng sẽ dùng kho khác.
+4. Để quay về ma-nơ-canh, mở **Đổi hoặc xóa mẫu** rồi **Xóa mẫu đã lưu**. Nếu trình duyệt chặn lưu trữ hoặc tệp lỗi, cửa hàng dùng mẫu mặc định.
+5. Bản build production không đọc bản thử. Không đặt GLB riêng trong public, dist hoặc Git. Chỉ công bố tài nguyên sau khi kiểm tra quyền cho từng thành phần.

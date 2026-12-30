@@ -1,5 +1,5 @@
 import * as T from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { parse, localMuse } from "./local-muse";
 
 const status = document.querySelector("#status");
 const views = [];
@@ -100,14 +100,6 @@ function createView(host, offset = 0) {
   views.push(view);
   return view;
 }
-async function parse(bytes) {
-  const manager = new T.LoadingManager();
-  manager.setURLModifier((url) => {
-    if (/^(blob:|data:)/.test(url)) return url;
-    throw Error("Only embedded assets are supported");
-  });
-  return (await new GLTFLoader(manager).parseAsync(bytes, "")).scene;
-}
 async function start() {
   const original = createView(document.querySelector("#original"));
   const bytes = await (await fetch("/assets/velvet.glb")).arrayBuffer();
@@ -116,10 +108,32 @@ async function start() {
   candidate.set(await parse(bytes));
   rotate(0);
   const input = document.querySelector("input");
-  input.onchange = async () => {
-    const file = input.files[0];
+  const use = document.querySelector("#use"),
+    clear = document.querySelector("#clear");
+  let current;
+  const saved = await localMuse().catch(() => null);
+  clear.hidden = !saved;
+  clear.onclick = async () => {
+    try {
+      await localMuse(null);
+      location.reload();
+    } catch {
+      status.textContent = "Không thể xóa mẫu trên máy.";
+    }
+  };
+  use.onclick = async () => {
+    try {
+      await localMuse(current);
+      location.href = "/#/p/2";
+    } catch {
+      status.textContent =
+        "Không lưu được tệp. Kiểm tra dung lượng và quyền lưu trữ.";
+    }
+  };
+  async function load(file, restoring = false) {
     if (!file) return;
     input.value = "";
+    use.hidden = true;
     if (file.size > 30000000) {
       status.textContent = "Tệp vượt quá 30 MB.";
       return;
@@ -127,10 +141,12 @@ async function start() {
     input.disabled = true;
     status.textContent = "Đang đọc nhân vật…";
     try {
-      const bytes = await file.arrayBuffer();
+      const bytes = restoring ? file.bytes : await file.arrayBuffer();
       if (new DataView(bytes).getUint32(0, true) !== 0x46546c67)
         throw Error("Invalid GLB");
       candidate.set(await parse(bytes), 0);
+      current = { name: file.name, size: file.size, bytes };
+      use.hidden = restoring;
       document.querySelector("main > p").textContent =
         "Đầm nhung đỏ · So sánh phom dáng";
       document.querySelector("article h2").textContent = "Ma-nơ-canh";
@@ -146,7 +162,9 @@ async function start() {
     } finally {
       input.disabled = false;
     }
-  };
+  }
+  input.onchange = () => load(input.files[0]);
+  if (saved) await load(saved, true);
 }
 start().catch(() => {
   document.querySelector("input").disabled = true;
