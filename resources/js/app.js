@@ -155,11 +155,17 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("focusin", (e) => {
   if (!header.contains(e.target)) toggleMenu(false);
 });
+header.addEventListener("pointerleave", (event) => {
+  if (event.pointerType === "mouse" && !mega.hidden && !mega.contains(document.activeElement))
+    toggleMenu(false);
+});
+window.matchMedia("(max-width: 800px)").addEventListener("change", () => toggleMenu(false));
 let lastY = 0;
 window.addEventListener(
   "scroll",
   () => {
     if (Math.abs(scrollY - lastY) < 8) return;
+    if (!mega.hidden) toggleMenu(false);
     header.classList.toggle(
       "away",
       scrollY > 150 && scrollY > lastY && mega.hidden && !dialog.open,

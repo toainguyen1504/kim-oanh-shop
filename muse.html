@@ -77,6 +77,10 @@
         color: inherit;
         margin: 4px;
       }
+      button[aria-pressed="true"] {
+        background: #342622;
+        color: white;
+      }
       label {
         background: #66243a;
         color: white;
@@ -120,15 +124,15 @@
     <main>
       <header>KIM OANH · STUDIO</header>
       <h1>KO Muse</h1>
-      <p>Đầm nhung đỏ · So sánh phom dáng</p>
+      <p>Đầm nhung đỏ · Xem ma-nơ-canh 3D</p>
       <section>
         <article>
-          <h2>Ma-nơ-canh hiện tại</h2>
+          <h2>Góc chính</h2>
           <div class="view" id="original">Đang tải…</div>
         </article>
         <article>
-          <h2>Nhân vật thử</h2>
-          <div class="view" id="candidate">Chưa chọn GLB</div>
+          <h2>Góc đối diện</h2>
+          <div class="view" id="candidate">Đang tải…</div>
         </article>
       </section>
       <nav aria-label="Góc nhìn">
@@ -136,10 +140,13 @@
         ><button data-angle="90">Nghiêng</button
         ><button data-angle="180">Sau</button>
       </nav>
-      <p>Kéo ngang để xoay cả hai mẫu.</p>
-      <label>Chọn GLB từ Humanoit<input type="file" accept=".glb" /></label>
+      <p>Kéo ngang để xem đồng thời hai mặt của đầm.</p>
+      <label
+        >So sánh với nhân vật (.glb)<input type="file" accept=".glb"
+      /></label>
       <p id="status" role="status">
-        Tệp chỉ được đọc trên máy này. Tối đa 30 MB.
+        Chọn tệp xuất từ Humanoit để thay góc bên phải. Tệp chỉ đọc trên máy
+        này, tối đa 30 MB.
       </p>
     </main>
     <script type="module" src="/resources/js/muse.js"></script>

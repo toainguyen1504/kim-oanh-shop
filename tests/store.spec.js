@@ -127,3 +127,13 @@ test("Fallback when WebGL is unavailable", async ({ page }) => {
   await page.locator("#dressDetail").click();
   await expect(page.locator("#title")).toContainText("Đầm");
 });
+
+test("Desktop menu closes when pointer leaves the header", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("[data-action=shopMenu]").click();
+  await expect(page.locator("#mega")).toBeVisible();
+  await page.locator("#mega a").first().hover();
+  await expect(page.locator("#mega")).toBeVisible();
+  await page.mouse.move(50, 680);
+  await expect(page.locator("#mega")).toBeHidden();
+});

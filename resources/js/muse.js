@@ -6,6 +6,15 @@ const views = [];
 let angle = 0;
 function rotate(value) {
   angle = value;
+  for (const button of document.querySelectorAll("[data-angle]"))
+    button.setAttribute(
+      "aria-pressed",
+      String(
+        Math.abs(
+          Math.cos(angle - (Number(button.dataset.angle) * Math.PI) / 180) - 1,
+        ) < 1e-6,
+      ),
+    );
   for (const view of views) view.draw();
 }
 for (const button of document.querySelectorAll("[data-angle]"))
@@ -27,7 +36,7 @@ function release(root) {
   }
 }
 
-function createView(host) {
+function createView(host, offset = 0) {
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(1.5, devicePixelRatio));
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 12);
@@ -39,7 +48,7 @@ function createView(host) {
   scene.add(pivot, key, new T.HemisphereLight(0xfffaf4, 0xe5d2c9, 1.7));
   const canvas = renderer.domElement;
   const draw = () => {
-    pivot.rotation.y = angle;
+    pivot.rotation.y = angle + offset;
     renderer.render(scene, camera);
   };
   const resize = () => {
@@ -71,13 +80,14 @@ function createView(host) {
   };
   const view = {
     draw,
-    set(root) {
+    set(root, nextOffset = offset) {
       const box = new T.Box3().setFromObject(root, true);
       const height = box.max.y - box.min.y;
       if (!(height > 0 && Number.isFinite(height))) {
         release(root);
         throw Error("Empty model");
       }
+      offset = nextOffset;
       const center = box.getCenter(new T.Vector3());
       root.position.sub(center);
       if (pivot.children.length) release(pivot);
@@ -100,7 +110,11 @@ async function parse(bytes) {
 }
 async function start() {
   const original = createView(document.querySelector("#original"));
-  const candidate = createView(document.querySelector("#candidate"));
+  const bytes = await (await fetch("/assets/velvet.glb")).arrayBuffer();
+  original.set(await parse(bytes));
+  const candidate = createView(document.querySelector("#candidate"), Math.PI);
+  candidate.set(await parse(bytes));
+  rotate(0);
   const input = document.querySelector("input");
   input.onchange = async () => {
     const file = input.files[0];
@@ -116,7 +130,14 @@ async function start() {
       const bytes = await file.arrayBuffer();
       if (new DataView(bytes).getUint32(0, true) !== 0x46546c67)
         throw Error("Invalid GLB");
-      candidate.set(await parse(bytes));
+      candidate.set(await parse(bytes), 0);
+      document.querySelector("main > p").textContent =
+        "Đầm nhung đỏ · So sánh phom dáng";
+      document.querySelector("article h2").textContent = "Ma-nơ-canh";
+      document.querySelector("article + article h2").textContent =
+        "Nhân vật thử";
+      document.querySelector("nav + p").textContent =
+        "Kéo ngang để xoay cả hai mẫu.";
       status.textContent =
         file.name + " · " + (file.size / 1e6).toFixed(2) + " MB";
     } catch {
@@ -126,10 +147,10 @@ async function start() {
       input.disabled = false;
     }
   };
-  const response = await fetch("/assets/velvet.glb");
-  original.set(await parse(await response.arrayBuffer()));
 }
 start().catch(() => {
+  document.querySelector("input").disabled = true;
+  document.querySelector("#candidate").textContent = "Không có bản xem trước.";
   document.querySelector("#original").textContent =
     "Không tải được mẫu gốc. Kiểm tra WebGL và tệp đầm.";
 });
