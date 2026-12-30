@@ -1,0 +1,85 @@
+[
+  {
+    "id": 0,
+    "name": "Áo khoác cổ đứng",
+    "type": "Áo khoác",
+    "color": "Nâu camel",
+    "price": 250000,
+    "title": "Dạo phố ngày đông",
+    "tip": "Phối áo khoác dáng ngắn với quần suông màu kem và áo hai dây trắng. Kéo khóa hờ để lộ lớp áo trong.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Áo tweed viền ngà",
+    "type": "Áo khoác",
+    "color": "Xanh navy",
+    "price": 325000,
+    "title": "Nét thanh lịch",
+    "tip": "Áo sơ mi trắng làm nổi bật viền ngà và hàng cúc vàng. Phối cùng chân váy xanh navy cho một ngày đi làm.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Đầm nhung cổ vuông",
+    "type": "Đầm",
+    "color": "Đỏ rượu",
+    "price": 395000,
+    "title": "Hẹn hò mùa lễ hội",
+    "tip": "Để chất nhung đỏ làm điểm nhấn. Một đôi hoa tai nhỏ và giày mũi nhọn là vừa đủ cho buổi hẹn.",
+    "sizes": [
+      "S",
+      "M"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Áo len trễ vai",
+    "type": "Áo len",
+    "color": "Kem",
+    "price": 215000,
+    "title": "Cuối tuần thảnh thơi",
+    "tip": "Phối áo len trễ vai với chân váy xếp ly màu đen và một đôi giày lười để dạo phố cuối tuần.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Áo tweed ngọc trai",
+    "type": "Áo khoác",
+    "color": "Tím nhạt",
+    "price": 315000,
+    "title": "Một chút tím",
+    "tip": "Kết hợp áo ngắn màu tím với chân váy trắng cạp cao. Chọn phụ kiện màu bạc để tôn hàng cúc ngọc trai.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Áo khoác biker",
+    "type": "Áo khoác",
+    "color": "Đen",
+    "price": 345000,
+    "title": "Nhịp phố",
+    "tip": "Thử áo khoác đen cùng áo ôm trắng và chân váy denim xám. Đi thêm đôi bốt đen để tạo điểm nhấn.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  }
+]

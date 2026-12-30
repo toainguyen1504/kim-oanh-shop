@@ -60,3 +60,7 @@ Các địa chỉ dùng hash để hoạt động trên hosting tĩnh và khi đ
 | #/gioi-thieu, #/cua-hang, #/chinh-sach | Giới thiệu, soạn lời nhắn để sao chép và thông tin mua hàng mẫu. |
 
 Xác nhận thử làm trống giỏ hàng. Trang hoàn tất chỉ giữ số lượng, tổng tiền và cách nhận hàng trong bộ nhớ phiên trang. Không truyền biểu mẫu đi, không thu tiền, không tạo đơn thật. Địa chỉ, giờ mở cửa, kênh liên hệ, phí vận chuyển và quy định đổi trả phải được shop xác nhận trước khi ra mắt. Các URL phía máy chủ, SEO và nghiệp vụ đặt hàng thuộc giai đoạn tích hợp sau.
+
+## Phase 2.0
+
+Xem [hướng dẫn cài CMS, quản lý kho và API](backend/README.md). Bản Vite 3D vẫn chạy độc lập với dữ liệu mẫu.

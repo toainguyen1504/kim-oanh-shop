@@ -1,0 +1,13 @@
+!.env.example
+/vendor/
+/database/*.sqlite*
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/storage/*
+!/storage/.gitignore
+/public/storage
+/public/css/
+/public/js/
+/public/fonts/
+/public/vendor/
+/public/hot
