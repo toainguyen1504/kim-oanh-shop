@@ -17,6 +17,12 @@ try {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("http://127.0.0.1:5189/muse.html");
     await page.locator("#original canvas").waitFor();
+    await page.locator("#candidate canvas").waitFor();
+    assert(
+      !(await page.locator("#original canvas").screenshot()).equals(
+        await page.locator("#candidate canvas").screenshot(),
+      ),
+    );
     const input = page.locator("input");
     await input.setInputFiles({
       name: "invalid.glb",
@@ -27,6 +33,7 @@ try {
     // Exercise the local file path with a known fixture, not a production avatar.
     await input.setInputFiles("public/assets/velvet.glb");
     await page.locator("#candidate canvas").waitFor();
+    await page.getByText("Nhân vật thử", { exact: true }).waitFor();
     for (const width of [1366, 360]) {
       await page.setViewportSize({ width, height: 800 });
       await page.getByText("Trước", { exact: true }).click();
