@@ -24,6 +24,13 @@
     <a href="#new" class="sr-only focus:not-sr-only">Đến sản phẩm</a>
     <header>
       <nav id="nav">
+        <button
+          data-action="shopMenu"
+          aria-expanded="false"
+          aria-controls="mega"
+        >
+          Sản phẩm ⌄
+        </button>
         <a href="#new">Hàng mới</a><a href="#closet">Tủ đồ 3D</a
         ><a href="#looks">Phối đồ</a>
       </nav>
@@ -46,6 +53,7 @@
           <i data-lucide="shopping-bag"></i><small id="count">0</small>
         </button>
       </div>
+      <div id="mega" hidden></div>
     </header>
     <main>
       <section id="hero">
@@ -75,7 +83,11 @@
               aria-label="Bộ sưu tập trước"
             >
               <i data-lucide="arrow-left"></i></button
-            ><button class="circle" data-slide="1" aria-label="Bộ sưu tập tiếp theo">
+            ><button
+              class="circle"
+              data-slide="1"
+              aria-label="Bộ sưu tập tiếp theo"
+            >
               <i data-lucide="arrow-right"></i>
             </button>
           </div>
@@ -95,6 +107,11 @@
       <section id="closet" class="text-center">
         <p class="eyebrow">Khám phá 3D</p>
         <h2>Tủ đồ Kim Oanh</h2>
+        <div class="studio-tools">
+          <button id="zoom" aria-pressed="false">Phóng to</button
+          ><button id="wear" aria-pressed="false">Xem người mẫu</button
+          ><button data-action="model">Xoay đầm 360°</button>
+        </div>
         <div id="stage">
           <img
             id="fallback"
@@ -106,7 +123,7 @@
         <div class="pager">
           <button class="circle" data-rack="-1" aria-label="Sản phẩm trước">
             <i data-lucide="arrow-left"></i></button
-          ><button id="piece"></button
+          ><button id="piece" aria-live="polite"></button
           ><button class="circle" data-rack="1" aria-label="Sản phẩm tiếp theo">
             <i data-lucide="arrow-right"></i>
           </button>
@@ -122,15 +139,24 @@
           <h2 id="lookTitle"></h2>
           <p id="caption"></p>
           <div class="flex items-center gap-4">
-            <button class="circle" data-look="-1" aria-label="Bộ trang phục trước">
+            <button
+              class="circle"
+              data-look="-1"
+              aria-label="Bộ trang phục trước"
+            >
               <i data-lucide="arrow-left"></i></button
             ><span id="lookIndex"></span
-            ><button class="circle" data-look="1" aria-label="Bộ trang phục tiếp theo">
+            ><button
+              class="circle"
+              data-look="1"
+              aria-label="Bộ trang phục tiếp theo"
+            >
               <i data-lucide="arrow-right"></i>
             </button>
           </div>
           <button class="cta dark" data-action="lookDetail">
-            <span id="lookCta">Xem sản phẩm</span><i data-lucide="arrow-right"></i>
+            <span id="lookCta">Xem sản phẩm</span
+            ><i data-lucide="arrow-right"></i>
           </button>
         </div>
       </section>
