@@ -55,7 +55,7 @@
       </div>
       <div id="mega" hidden></div>
     </header>
-    <main>
+    <main id="home">
       <section id="hero">
         <img
           id="campaign"
@@ -103,6 +103,7 @@
         </div>
         <div id="summary" aria-live="polite"></div>
         <div id="grid"></div>
+        <a class="more" href="#/bo-suu-tap">Khám phá các bộ sưu tập →</a>
       </section>
       <section id="closet" class="text-center">
         <p class="eyebrow">Khám phá 3D</p>
@@ -156,19 +157,26 @@
           </div>
           <button class="cta dark" data-action="lookDetail">
             <span id="lookCta">Xem sản phẩm</span
-            ><i data-lucide="arrow-right"></i>
-          </button>
+            ><i data-lucide="arrow-right"></i></button
+          ><a class="more" href="#/lookbook">Xem Lookbook →</a>
         </div>
       </section>
     </main>
+    <main id="page" tabindex="-1" hidden></main>
     <footer>
       <a href="#top"
         ><img src="./assets/KO-Ivory.svg" width="68" alt="Kim Oanh"
       /></a>
       <p>Đẹp theo cách của bạn.</p>
-      <a href="#new">Hàng mới</a
-      ><button data-action="sizing">Hướng dẫn chọn kích cỡ</button
-      ><a href="#top">Về đầu trang ↑</a
+      <div class="footer-links">
+        <a href="#/san-pham">Sản phẩm</a><a href="#/bo-suu-tap">Bộ sưu tập</a
+        ><a href="#/lookbook">Lookbook</a><a href="#/yeu-thich">Yêu thích</a
+        ><a href="#/gio-hang">Giỏ hàng</a><a href="#/gioi-thieu">Về Kim Oanh</a
+        ><a href="#/cua-hang">Cửa hàng &amp; liên hệ</a
+        ><a href="#/chinh-sach">Chính sách</a>
+      </div>
+      <button data-action="sizing">Hướng dẫn chọn kích cỡ</button
+      ><a href="#top">Trang chủ ↑</a
       ><small
         >© Kim Oanh Shop · Bản trải nghiệm. Hình ảnh, giá và tồn kho là dữ liệu
         minh họa.</small

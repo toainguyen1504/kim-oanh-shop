@@ -1,3 +1,4 @@
+import { mountPages } from "./pages";
 import {
   createIcons,
   ArrowLeft,
@@ -98,11 +99,12 @@ const slides = [
   ["story-0", "Phong cách công sở", "Thanh lịch", "nơi công sở", 1],
   ["story-1", "Bộ sưu tập mùa lễ hội", "Sắc đỏ", "đêm tiệc", 2],
 ];
+const campaignPhoto = (img) => "./assets/" + img + ".webp";
 let slide = 0;
 function changeSlide(d) {
   slide = wrap(slide + d, 3);
   const [img, label, a, b, id] = slides[slide];
-  $("#campaign").src = "./assets/" + img + ".webp";
+  $("#campaign").src = campaignPhoto(img);
   if (!reduced.matches)
     gsap.fromTo(
       "#campaign",
@@ -138,10 +140,12 @@ function toggleMenu(open) {
 const links = categories
   .map(
     (label, i) =>
-      `<a href="#new" data-category="${i}">${i ? label : "Tất cả sản phẩm"}</a>`,
+      `<a href="#/san-pham/${i}" data-category="${i}">${i ? label : "Tất cả sản phẩm"}</a>`,
   )
   .join("");
-mega.innerHTML = `<div><p class="eyebrow">Danh mục</p>${links}</div><div><p class="eyebrow">Khám phá</p><a href="#closet">Tủ đồ 3D</a><a href="#looks">Gợi ý phối đồ</a><button data-action="model">Đầm nhung 360°</button></div>${[1, 2].map((id) => `<button data-id="${id}"><img src="${photo(id)}" alt="">${all[id].title}</button>`).join("")}`;
+const browse =
+  '<a href="#/bo-suu-tap">Bộ sưu tập</a><a href="#/lookbook">Lookbook</a><a href="#/cua-hang">Cửa hàng &amp; liên hệ</a>';
+mega.innerHTML = `<div><p class="eyebrow">Danh mục</p>${links}</div><div><p class="eyebrow">Khám phá</p>${browse}<a href="#closet">Tủ đồ 3D</a><a href="#looks">Gợi ý phối đồ</a><button data-action="model">Đầm nhung 360°</button></div>${[1, 2].map((id) => `<button data-id="${id}"><img src="${photo(id)}" alt="">${all[id].title}</button>`).join("")}`;
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !mega.hidden) {
     toggleMenu(false);
@@ -223,8 +227,8 @@ function grid() {
     items
       .map(
         (p) => `<article>
- <button data-id="${p.id}" class="product"><div class="frame"><img src="${photo(p.id)}" loading="lazy" alt="${p.color}"><img src="${photo(p.id, "rack")}" loading="lazy" alt=""><span class="peek">Xem nhanh</span></div>
- <span>${p.name}</span><small>${money(p.price)}</small></button>
+ <button data-id="${p.id}" class="product" aria-label="Xem nhanh ${p.name}"><div class="frame"><img src="${photo(p.id)}" loading="lazy" alt="${p.color}"><img src="${photo(p.id, "rack")}" loading="lazy" alt=""><span class="peek">Xem nhanh</span></div>
+ </button><a class="product-link" href="#/p/${p.id}">${p.name}<small>${money(p.price)}</small></a>
  <button class="love" data-like="${p.id}" aria-label="Yêu thích ${p.name}" aria-pressed="${likes.has(p.id)}"><i data-lucide="heart"></i></button>
  <button data-quick="${p.id}" class="quick" aria-label="Thêm nhanh ${p.name}" aria-expanded="false">＋</button>
  <div class="sizes" hidden>Chọn cỡ để thêm ${p.sizes.map((v) => `<button data-add="${p.id}" data-variant="${v}">${v}</button>`).join("")}</div></article>`,
@@ -282,7 +286,7 @@ function search() {
     "Tìm kiếm",
     '<input type="search" placeholder="Tìm theo tên, loại hoặc màu sắc…" aria-label="Tìm sản phẩm"><div id="results"></div>',
   );
-  const field = $("input");
+  const field = $("#content input");
   field.oninput = () =>
     ($("#results").innerHTML = list(
       all.filter((p) =>
@@ -295,12 +299,13 @@ function search() {
 function favorites() {
   show(
     "Yêu thích",
-    likes.size
-      ? list(
-          all.filter((p) => likes.has(p.id)),
-          true,
-        )
-      : "Nhấn biểu tượng trái tim để lưu sản phẩm yêu thích.",
+    '<a class="more" href="#/yeu-thich">Xem danh sách yêu thích →</a>' +
+      (likes.size
+        ? list(
+            all.filter((p) => likes.has(p.id)),
+            true,
+          )
+        : "Nhấn biểu tượng trái tim để lưu sản phẩm yêu thích."),
     "favorites",
   );
 }
@@ -315,7 +320,7 @@ function detail(id) {
  <p>${money(p.price)} · ${p.color}</p><p>${p.tip}</p>${id === 2 ? '<button id="rotateDress">Xem đầm 360° ↗</button>' : ""}
  <fieldset><legend>Chọn kích cỡ</legend>${["S", "M", "L"].map((s) => `<button ${p.sizes.includes(s) ? "" : "disabled"} aria-pressed="false" data-size="${s}">${s}</button>`).join("")}</fieldset>
  <details><summary>Hướng dẫn chọn kích cỡ</summary>${sizing}</details>
- <button class="cta dark" id="add" disabled>Thêm vào giỏ hàng <i data-lucide="shopping-bag"></i></button><small>Sản phẩm minh họa · Chưa mở bán</small></div>`,
+ <button class="cta dark" id="add" disabled>Thêm vào giỏ hàng <i data-lucide="shopping-bag"></i></button><small>Sản phẩm minh họa · Chưa mở bán</small><a class="more" href="#/p/${p.id}">Xem trang sản phẩm →</a></div>`,
     "detail",
   );
   if (id === 2) $("#rotateDress").onclick = () => openModel(selected);
@@ -332,11 +337,12 @@ function detail(id) {
   document
     .querySelectorAll("[data-pic]")
     .forEach((b, j) => (b.onclick = () => swap(j)));
-  const buttons = document.querySelectorAll("[data-size]");
+  const buttons = document.querySelectorAll("#content [data-size]");
   buttons.forEach(
     (b) =>
       (b.onclick = () => {
         selected = b.dataset.size;
+        $("#content .more").href = "#/p/" + id + "/" + selected;
         buttons.forEach((v) => v.setAttribute("aria-pressed", b === v));
         $("#add").disabled = false;
       }),
@@ -353,6 +359,7 @@ function add(id, selected, image) {
   else cart.push({ id, size: selected, qty: 1 });
   save();
   const start = image.getBoundingClientRect();
+  refreshPages();
   header.classList.remove("away");
   close();
   if (!reduced.matches) {
@@ -376,9 +383,9 @@ function bag(refresh = false) {
   show(
     "Giỏ hàng",
     (lines
-      ? `${lines}<p>Tạm tính　${money(cart.reduce((s, v) => s + all[v.id].price * v.qty, 0))}</p><small>Đây là bản dùng thử. Bạn chưa thể đặt hàng.</small>`
+      ? `${lines}<p>Tạm tính　${money(cart.reduce((s, v) => s + all[v.id].price * v.qty, 0))}</p><a class="cta dark" href="#/gio-hang">Xem giỏ hàng</a><a class="more" href="#/dat-hang">Đặt hàng thử →</a>`
       : "<p>Giỏ hàng của bạn đang trống.</p>") +
-      '<a href="#new" class="cta dark">Tiếp tục mua sắm</a>',
+      '<a href="#/san-pham" class="more">Tiếp tục mua sắm</a>',
     "bagDrawer",
   );
   if (!refresh && !reduced.matches)
@@ -507,6 +514,10 @@ async function openModel(selected) {
   );
   const host = $("#turntable");
   $("#dressDetail").onclick = () => {
+    if (location.hash.startsWith("#/p/2") && !selected) {
+      close();
+      return;
+    }
     detail(2);
     if (selected)
       document.querySelector('[data-size="' + selected + '"]')?.click();
@@ -541,12 +552,15 @@ const actions = {
   filter,
   reset: () => {
     reset();
+    if (location.hash.startsWith("#/san-pham"))
+      history.replaceState(null, "", "#/san-pham");
     close();
   },
   menu: () =>
     show(
       "Khám phá",
       links +
+        browse +
         '<a href="#closet">Tủ đồ 3D</a><a href="#looks">Gợi ý phối đồ</a><button data-action="model">Xem đầm 360°</button>',
       "mobileMenu",
     ),
@@ -561,11 +575,7 @@ $("#fallback").onclick = actions.rackDetail;
 document.addEventListener("click", (e) => {
   const link = e.target.closest("a");
   if (link || !e.target.closest("header")) toggleMenu(false);
-  if (link?.dataset.category) {
-    reset();
-    category = +link.dataset.category;
-    grid();
-  }
+
   if (link && dialog.open) close();
   const previous = $("[data-quick][aria-expanded=true]");
   if (previous) {
@@ -584,6 +594,8 @@ document.addEventListener("click", (e) => {
   if (d.slide) changeSlide(+d.slide);
   if (d.tab) {
     category = +d.tab;
+    if (location.hash.startsWith("#/san-pham"))
+      history.replaceState(null, "", "#/san-pham/" + category);
     grid();
   }
   if (d.id) detail(+d.id);
@@ -595,6 +607,7 @@ document.addEventListener("click", (e) => {
     else likes.add(id);
     save();
     b.setAttribute("aria-pressed", likes.has(id));
+    refreshPages();
     if (dialog.open) {
       grid();
       favorites();
@@ -605,6 +618,7 @@ document.addEventListener("click", (e) => {
     else cart[+(d.inc || d.dec)].qty += d.inc ? 1 : -1;
     const top = dialog.scrollTop;
     save();
+    refreshPages();
     bag(true);
     dialog.scrollTop = top;
   }
@@ -635,6 +649,29 @@ const observer = new IntersectionObserver(
   { rootMargin: "300px" },
 );
 observer.observe($("#stage"));
+const refreshPages = mountPages({
+  all,
+  photo,
+  money,
+  likes,
+  sizing,
+  add,
+  save,
+  note,
+  campaignPhoto,
+  getCart: () => cart,
+  categoryPage(i) {
+    category = i;
+    size = order = color = "";
+    price = 0;
+    grid();
+  },
+  clearCart() {
+    cart = [];
+    save();
+  },
+});
+
 function animateBag(flying, start, end) {
   const paper = document.createElement("div");
   paper.className = "paper-bag";
