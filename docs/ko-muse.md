@@ -2,7 +2,13 @@
 
 Bản thử riêng cho nhóm thiết kế. Chưa có nhân vật Humanoit trong repo. Không thay đổi trang bán hàng hoặc dữ liệu CMS.
 
-## Chuẩn bị nhân vật
+## Khởi chạy từ repo shop
+
+Chạy `npm run humanoit` trong terminal riêng ở thư mục gốc. Cần Git, Node 22.12 trở lên và npm. Lệnh lấy Humanoit 1.7.0 theo commit cố định, cài bên ngoài repo trong thư mục người dùng `.kim-oanh/studio`. Lần đầu cần mạng và khoảng 86 MB dữ liệu nhân vật ngoài mã nguồn và thư viện. Bạn đọc và tự trả lời hộp thoại điều khoản trên máy mình. Không có cơ chế tự chấp thuận.
+
+Đợi thông báo khởi động rồi mở [Petite](http://localhost:5848/editor?preset=asian). Lưu dự án và xuất **Export → Rigged model GLB** sau khi đã chỉnh nhân vật và trang phục. Đọc thông báo riêng về quyền xuất nếu xuất hiện. Lưu GLB ngoài repo. Tắt bằng Ctrl+C. Chạy lại lệnh để dùng bản editor đã dựng.
+
+## Chuẩn bị nhân vật theo cách thủ công
 
 1. Cài [Humanoit](https://github.com/azakhary/humanoit) trong thư mục riêng với Node 22.12 trở lên. Chạy `npm ci`, `npm run setup:local`. Đọc [điều khoản nhà phát hành](https://www.unrealengine.com/eula/unrealengine) trước khi quyết định tải dữ liệu. Giữ thư mục tài nguyên và dự án nhân vật bên ngoài repo shop.
 2. Sau khi thiết lập, chạy `npm run dev` ở Humanoit. Tạo dự án Petite, chọn Body → Params. Mục tiêu là người mẫu nữ trưởng thành cao khoảng 168 cm, tóc nâu đen uốn nhẹ, tư thế đứng thẳng, tay thả cách hông để nhìn rõ eo.

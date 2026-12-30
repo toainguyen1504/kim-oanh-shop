@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "humanoit": "node tools/humanoit.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "test": "playwright test"
