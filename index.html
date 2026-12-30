@@ -42,7 +42,7 @@
           <i data-lucide="search"></i></button
         ><button data-action="likes" aria-label="Yêu thích">
           <i data-lucide="heart"></i></button
-        ><button data-action="bag" aria-label="Túi hàng">
+        ><button data-action="bag" aria-label="Giỏ hàng">
           <i data-lucide="shopping-bag"></i><small id="count">0</small>
         </button>
       </div>
@@ -75,7 +75,7 @@
               aria-label="Bộ sưu tập trước"
             >
               <i data-lucide="arrow-left"></i></button
-            ><button class="circle" data-slide="1" aria-label="Bộ sưu tập sau">
+            ><button class="circle" data-slide="1" aria-label="Bộ sưu tập tiếp theo">
               <i data-lucide="arrow-right"></i>
             </button>
           </div>
@@ -93,7 +93,7 @@
         <div id="grid"></div>
       </section>
       <section id="closet" class="text-center">
-        <p class="eyebrow">The Wardrobe</p>
+        <p class="eyebrow">Khám phá 3D</p>
         <h2>Tủ đồ Kim Oanh</h2>
         <div id="stage">
           <img
@@ -104,10 +104,10 @@
           />
         </div>
         <div class="pager">
-          <button class="circle" data-rack="-1" aria-label="Móc trước">
+          <button class="circle" data-rack="-1" aria-label="Sản phẩm trước">
             <i data-lucide="arrow-left"></i></button
           ><button id="piece"></button
-          ><button class="circle" data-rack="1" aria-label="Móc sau">
+          ><button class="circle" data-rack="1" aria-label="Sản phẩm tiếp theo">
             <i data-lucide="arrow-right"></i>
           </button>
         </div>
@@ -122,15 +122,15 @@
           <h2 id="lookTitle"></h2>
           <p id="caption"></p>
           <div class="flex items-center gap-4">
-            <button class="circle" data-look="-1" aria-label="Phối đồ trước">
+            <button class="circle" data-look="-1" aria-label="Bộ trang phục trước">
               <i data-lucide="arrow-left"></i></button
             ><span id="lookIndex"></span
-            ><button class="circle" data-look="1" aria-label="Phối đồ sau">
+            ><button class="circle" data-look="1" aria-label="Bộ trang phục tiếp theo">
               <i data-lucide="arrow-right"></i>
             </button>
           </div>
           <button class="cta dark" data-action="lookDetail">
-            Xem món chính<i data-lucide="arrow-right"></i>
+            <span id="lookCta">Xem sản phẩm</span><i data-lucide="arrow-right"></i>
           </button>
         </div>
       </section>
@@ -141,7 +141,7 @@
       /></a>
       <p>Đẹp theo cách của bạn.</p>
       <a href="#new">Hàng mới</a
-      ><button data-action="sizing">Hướng dẫn chọn cỡ</button
+      ><button data-action="sizing">Hướng dẫn chọn kích cỡ</button
       ><a href="#top">Về đầu trang ↑</a
       ><small
         >© Kim Oanh Shop · Bản trải nghiệm. Hình ảnh, giá và tồn kho là dữ liệu

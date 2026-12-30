@@ -87,8 +87,8 @@ function note(msg) {
 }
 const slides = [
   ["winter", "Bộ sưu tập mùa đông", "Sắc ấm", "ngày đông", 0],
-  ["story-0", "Phong cách công sở", "Nét thanh", "lịch", 1],
-  ["story-1", "Bộ sưu tập mùa lễ", "Sắc đỏ", "đêm tiệc", 2],
+  ["story-0", "Phong cách công sở", "Thanh lịch", "nơi công sở", 1],
+  ["story-1", "Bộ sưu tập mùa lễ hội", "Sắc đỏ", "đêm tiệc", 2],
 ];
 let slide = 0;
 function changeSlide(d) {
@@ -132,7 +132,7 @@ function grid() {
   if (order) items.sort((a, b) => (a.price - b.price) * Number(order));
   $("#summary").innerHTML =
     size || order
-      ? `${items.length} sản phẩm ${size ? "· Cỡ " + size : ""} <button data-action="reset">Xóa lọc ×</button>`
+      ? `${items.length} sản phẩm ${size ? "· Cỡ " + size : ""} <button data-action="reset">Xóa bộ lọc ×</button>`
       : "";
   $("#grid").innerHTML =
     items
@@ -146,7 +146,7 @@ function grid() {
 function filter() {
   show(
     "Bộ lọc",
-    `<form id="filters"><label>Kích cỡ<select name="size"><option value="">Mọi cỡ</option><option>S</option><option>M</option><option>L</option></select></label><label>Sắp xếp<select name="order"><option value="">Mới nhất</option><option value="1">Giá tăng dần</option><option value="-1">Giá giảm dần</option></select></label><button class="cta dark">Áp dụng</button><button type="button" data-action="reset">Xóa lọc</button></form>`,
+    `<form id="filters"><label>Kích cỡ<select name="size"><option value="">Tất cả kích cỡ</option><option>S</option><option>M</option><option>L</option></select></label><label>Sắp xếp<select name="order"><option value="">Mới nhất</option><option value="1">Giá tăng dần</option><option value="-1">Giá giảm dần</option></select></label><button class="cta dark">Áp dụng</button><button type="button" data-action="reset">Xóa bộ lọc</button></form>`,
   );
   const form = $("#filters");
   form.elements.size.value = size;
@@ -172,7 +172,7 @@ function list(items, heart = false) {
 function search() {
   show(
     "Tìm kiếm",
-    '<input type="search" placeholder="Tìm tên, loại hoặc màu…" aria-label="Tìm sản phẩm"><div id="results"></div>',
+    '<input type="search" placeholder="Tìm theo tên, loại hoặc màu sắc…" aria-label="Tìm sản phẩm"><div id="results"></div>',
   );
   const field = $("input");
   field.oninput = () =>
@@ -192,7 +192,7 @@ function favorites() {
           all.filter((p) => likes.has(p.id)),
           true,
         )
-      : "Chạm vào trái tim trên sản phẩm để lưu vào đây.",
+      : "Nhấn biểu tượng trái tim để lưu sản phẩm yêu thích.",
     "favorites",
   );
 }
@@ -202,12 +202,12 @@ function detail(id) {
   const p = all[id];
   show(
     p.name,
-    `<button class="view" aria-label="Đổi góc xem"><img src="${photo(id)}" alt="${p.name}"></button>
- <div class="details"><div class="flex gap-2">${["Ảnh mặc", "Ảnh treo"].map((s, i) => `<button aria-pressed="${!i}" data-pic="${i}">${s}</button>`).join("")}</div>
+    `<button class="view" aria-label="Chuyển ảnh sản phẩm"><img src="${photo(id)}" alt="${p.name}"></button>
+ <div class="details"><div class="flex gap-2">${["Ảnh người mẫu", "Ảnh sản phẩm"].map((s, i) => `<button aria-pressed="${!i}" data-pic="${i}">${s}</button>`).join("")}</div>
  <p>${money(p.price)} · ${p.color}</p><p>${p.tip}</p>
  <fieldset><legend>Chọn kích cỡ</legend>${["S", "M", "L"].map((s) => `<button ${p.sizes.includes(s) ? "" : "disabled"} aria-pressed="false" data-size="${s}">${s}</button>`).join("")}</fieldset>
- <details><summary>Hướng dẫn chọn cỡ</summary>${sizing}</details>
- <button class="cta dark" id="add" disabled>Thêm vào túi <i data-lucide="shopping-bag"></i></button><small>Dữ liệu mẫu · Chưa mở bán</small></div>`,
+ <details><summary>Hướng dẫn chọn kích cỡ</summary>${sizing}</details>
+ <button class="cta dark" id="add" disabled>Thêm vào giỏ hàng <i data-lucide="shopping-bag"></i></button><small>Sản phẩm minh họa · Chưa mở bán</small></div>`,
     "detail",
   );
   let selected,
@@ -234,7 +234,7 @@ function detail(id) {
   );
   $("#add").onclick = () => {
     const existing = cart.find((v) => v.id === id && v.size === selected);
-    if (existing?.qty >= 99) return note("Tối đa 99 món mỗi cỡ");
+    if (existing?.qty >= 99) return note("Mỗi kích cỡ chỉ được thêm tối đa 99 sản phẩm.");
     if (existing) existing.qty++;
     else cart.push({ id, size: selected, qty: 1 });
     save();
@@ -249,7 +249,7 @@ function detail(id) {
       document.body.append(flying);
       animateBag(flying, start, end);
     }
-    note("Đã thêm " + p.name + " · " + selected + " vào túi");
+    note("Đã thêm " + p.name + " (cỡ " + selected + ") vào giỏ hàng");
   };
 }
 function bag() {
@@ -260,10 +260,10 @@ function bag() {
     )
     .join("");
   show(
-    "Túi hàng",
+    "Giỏ hàng",
     (lines
-      ? `${lines}<p>Tạm tính　${money(cart.reduce((s, v) => s + all[v.id].price * v.qty, 0))}</p><small>Bản trải nghiệm chưa nhận đơn hàng.</small>`
-      : "<p>Túi hàng của bạn đang trống.</p>") +
+      ? `${lines}<p>Tạm tính　${money(cart.reduce((s, v) => s + all[v.id].price * v.qty, 0))}</p><small>Đây là bản dùng thử. Bạn chưa thể đặt hàng.</small>`
+      : "<p>Giỏ hàng của bạn đang trống.</p>") +
       '<a href="#new" class="cta dark">Tiếp tục mua sắm</a>',
   );
 }
@@ -287,6 +287,7 @@ function setLook(i) {
     )
     .join("");
   $("#lookTitle").textContent = p.title;
+  $("#lookCta").textContent = "Xem " + p.type.toLocaleLowerCase("vi-VN");
   $("#caption").textContent = p.tip;
   $("#lookIndex").textContent = "0" + (look + 1) + " / 06";
   animate("#portraits");
@@ -322,7 +323,7 @@ const actions = {
     close();
   },
   menu: () => show("Menu", $("#nav").innerHTML, "mobileMenu"),
-  sizing: () => show("Chọn cỡ", sizing),
+  sizing: () => show("Hướng dẫn chọn kích cỡ", sizing),
   rackDetail: () => detail(rack),
   lookDetail: () => detail(look),
 };

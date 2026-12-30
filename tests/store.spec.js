@@ -41,6 +41,7 @@ for (const width of [360, 768, 1440]) {
     await expect(page.locator("#piece")).toContainText("tweed");
     await expect(page.locator("#fallback")).toBeVisible();
     await click('[data-look="1"]');
+    await expect(page.locator("#lookCta")).toHaveText("Xem đầm");
     await click("[data-action=lookDetail]");
     await expect(page.locator("#title")).toContainText("Đầm");
     await page.keyboard.press("Escape");

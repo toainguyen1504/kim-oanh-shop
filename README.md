@@ -28,7 +28,7 @@ Playwright tự chạy máy chủ trên 127.0.0.1:4188 khi test. Đặt CHROME_P
 - Lọc theo loại và cỡ, sắp xếp theo giá. Mở chi tiết để chuyển giữa ảnh mặc và ảnh treo. Mỗi mẫu có một màu. Chọn cỡ trước khi thêm vào túi.
 - Yêu thích và túi lưu trên trình duyệt hiện tại. Thử thêm hai cỡ của cùng một mẫu rồi tải lại trang.
 - Tủ đồ dùng mô-đun Three.js tải khi khách cuộn gần tới. Thanh kim loại và móc là hình học 3D. Ảnh WebP có nền trong suốt được phủ lên bề mặt cong. Chế độ giảm chuyển động hoặc thiếu WebGL sử dụng ảnh tĩnh và nút trước/sau.
-- Phối đồ hiển thị ảnh người mẫu theo lớp phối cảnh. Chọn ảnh bên cạnh để đổi bộ, chọn ảnh giữa để mở món chính.
+- Phối đồ hiển thị ảnh người mẫu theo lớp phối cảnh. Chọn ảnh bên cạnh để đổi bộ, chọn ảnh giữa để xem chi tiết sản phẩm đang được giới thiệu.
 
 ## Phạm vi
 
