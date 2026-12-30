@@ -61,7 +61,12 @@ export async function mount(host, images, pick) {
       }),
     );
     item.position.y = -0.17;
-    group.add(hook, stem, item);
+    const pivot = new T.Group();
+    pivot.position.y = 1.91;
+    item.position.y -= 1.91;
+    pivot.add(item);
+    group.add(hook, stem, pivot);
+    group.userData.pivot = pivot;
     scene.add(group);
     return group;
   });
@@ -70,10 +75,25 @@ export async function mount(host, images, pick) {
     pending = false,
     visible = true,
     active = true;
+  // Estimate sustained animation cost, excluding the first frame after idle.
+  let quality = Math.min(
+      devicePixelRatio,
+      navigator.hardwareConcurrency <= 4 ? 1 : 1.6,
+    ),
+    slow = 0,
+    previous = 0;
   const render = () => {
     if (pending || !active || !visible) return;
     pending = true;
-    requestAnimationFrame(() => {
+    requestAnimationFrame((now) => {
+      const elapsed = now - previous;
+      previous = now;
+      slow = elapsed > 30 && elapsed < 250 ? slow + 1 : 0;
+      if (slow >= 5 && quality > 0.8) {
+        slow = 0;
+        quality = Math.max(0.8, quality - 0.3);
+        renderer.setPixelRatio(quality);
+      }
       pending = false;
       if (active && visible) renderer.render(scene, camera);
     });
@@ -87,6 +107,24 @@ export async function mount(host, images, pick) {
       const n = garments.length;
       const delta = ((j - (slot % n) + n * 1.5) % n) - n / 2;
       const to = { x: delta * 2.58, z: delta ? -0.95 : 0, y: delta ? 0.22 : 0 };
+      g.userData.x = to.x;
+      const pivot = g.userData.pivot;
+      const swing = T.MathUtils.clamp(
+        (to.x - g.position.x) * 0.045,
+        -0.12,
+        0.12,
+      );
+      if (!first && Math.abs(g.position.x - to.x) < 10) {
+        gsap.killTweensOf(pivot.rotation);
+        gsap
+          .timeline({ onUpdate: render })
+          .to(pivot.rotation, { z: swing, duration: 0.15 })
+          .to(pivot.rotation, {
+            z: 0,
+            duration: 1.1,
+            ease: "elastic.out(1,.47)",
+          });
+      }
       const angle = -Math.sign(delta) * 0.8;
       // Wrap outside view, never fly across the selected piece.
       if (first || Math.abs(g.position.x - to.x) > 12) {
@@ -116,7 +154,11 @@ export async function mount(host, images, pick) {
       camera,
     );
     const hit = ray.intersectObjects(garments, true)[0];
-    if (hit) pick(garments.indexOf(hit.object.parent) % images.length);
+    if (hit) {
+      let root = hit.object;
+      while (root.parent !== scene) root = root.parent;
+      pick(garments.indexOf(root) % images.length);
+    }
   };
   function resize() {
     const w = host.clientWidth,
@@ -124,7 +166,7 @@ export async function mount(host, images, pick) {
     camera.aspect = w / h;
     camera.position.z = Math.max(8, 6.25 / camera.aspect);
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+    renderer.setPixelRatio(quality);
     renderer.setSize(w, h, false);
     render();
   }
@@ -158,6 +200,17 @@ export async function mount(host, images, pick) {
     { once: true },
   );
   return {
+    drag(dx) {
+      if (!active) return;
+      for (const g of garments) {
+        gsap.killTweensOf(g.position);
+        g.position.x = g.userData.x + T.MathUtils.clamp(dx, -2.6, 2.6);
+        const pivot = g.userData.pivot;
+        gsap.killTweensOf(pivot.rotation);
+        pivot.rotation.z = T.MathUtils.clamp(-dx * 0.055, -0.1, 0.1);
+      }
+      render();
+    },
     select: (i) => {
       if (active) select(i);
     },
