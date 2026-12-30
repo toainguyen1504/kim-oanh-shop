@@ -1,3 +1,4 @@
+@import "./pages.css";
 @import "tailwindcss";
 @font-face {
   font-family: Be;
@@ -1032,4 +1033,37 @@ dialog.model {
   * {
     transition: none !important;
   }
+}
+.product-link {
+  display: block;
+  padding-right: 48px;
+  font-size: 16px;
+  min-height: 52px;
+}
+.product-link small {
+  display: block;
+  color: #625951;
+  margin-top: 5px;
+  font-size: 13px;
+}
+@media (max-width: 620px) {
+  .product-link {
+    font-size: 13px;
+    min-height: 65px;
+  }
+  .product-link small {
+    font-size: 12px;
+  }
+}
+#page h1,
+#page h2 {
+  font-family: Play, serif;
+}
+#page .split aside h2 {
+  font-size: 26px;
+}
+#page .item select {
+  width: auto;
+  padding: 8px 4px;
+  margin: 0;
 }

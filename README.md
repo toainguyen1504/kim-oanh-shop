@@ -43,3 +43,20 @@ Logo từ bộ nhận diện Kim Oanh. Phông Be Vietnam Pro và bản rút gọ
 - Chọn **Xoay đầm 360°** trong tủ đồ hoặc mở chi tiết đầm nhung. Kéo ngang, dùng nút xoay hoặc phím mũi tên khi khung 3D có tiêu điểm. Quay lại chi tiết để tiếp tục với cỡ đã chọn.
 - Mẫu GLB là ma-nơ-canh tĩnh mặc đầm, dựng theo tỷ lệ minh họa. Để xuất lại từ thư mục gốc, chạy `blender -b -P tools/dress.py` với Blender 4.3. Tệp kết quả nằm tại `public/assets/velvet.glb`. Các trang phục còn lại dùng ảnh.
 - Chỉ tải GLB theo yêu cầu. Cảnh tủ đồ gộp lượt vẽ theo khung hình, giới hạn tỷ lệ điểm ảnh, giảm độ phân giải nếu hoạt ảnh chậm liên tiếp và dừng vẽ khi cuộn ra ngoài vùng hiển thị.
+
+## Phase 1.3 — Trang mua sắm
+
+Các địa chỉ dùng hash để hoạt động trên hosting tĩnh và khi đóng gói thành một HTML.
+
+| Đường dẫn | Cách thử |
+| --- | --- |
+| #/san-pham | Lọc danh mục. Chọn ảnh để xem nhanh, chọn tên để mở trang riêng. |
+| #/p/2 | Đổi ảnh, xoay mẫu đầm, chọn cỡ, lưu yêu thích hoặc thêm vào giỏ. |
+| #/bo-suu-tap | Ba bộ sưu tập theo chủ đề. |
+| #/lookbook | Sáu gợi ý phối đồ liên kết với sản phẩm tương ứng. |
+| #/yeu-thich | Quản lý danh sách đã lưu trên trình duyệt. |
+| #/gio-hang | Đổi cỡ, chỉnh số lượng hoặc xóa. Hai dòng cùng mẫu và cỡ sẽ được gộp. |
+| #/dat-hang | Chỉ dùng thông tin giả lập. Phí giao thử 30.000 ₫, nhận tại cửa hàng 0 ₫. |
+| #/gioi-thieu, #/cua-hang, #/chinh-sach | Giới thiệu, soạn lời nhắn để sao chép và thông tin mua hàng mẫu. |
+
+Xác nhận thử làm trống giỏ hàng. Trang hoàn tất chỉ giữ số lượng, tổng tiền và cách nhận hàng trong bộ nhớ phiên trang. Không truyền biểu mẫu đi, không thu tiền, không tạo đơn thật. Địa chỉ, giờ mở cửa, kênh liên hệ, phí vận chuyển và quy định đổi trả phải được shop xác nhận trước khi ra mắt. Các URL phía máy chủ, SEO và nghiệp vụ đặt hàng thuộc giai đoạn tích hợp sau.
